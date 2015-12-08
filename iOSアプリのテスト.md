@@ -9,8 +9,6 @@ SIToolkitの動作環境に加え、以下のソフトウェアをインスト�
 + Appium Desktop Apps
 + ideviceinstaller
 + ios-webkit-debug-proxy
-+ Node.js
-+ Ionic
 
 ### Xcode
 
@@ -44,9 +42,15 @@ https://bitbucket.org/appium/appium.app/downloads/
 
 #### ideviceinstallerのインストール
 
-以下のURLから最新版をダウンロードし、インストールします。
+以下のリンク先を参考に、インストールします。
 
 https://github.com/libimobiledevice/ideviceinstaller
+
+[Homebrew](http://brew.sh/index_ja.html)がインストール済みであれば、以下のコマンドでインストールが可能です。
+
+```
+brew install ideviceinstaller
+```
 
 ### ios-webkit-debug-proxy
 
@@ -54,18 +58,39 @@ https://github.com/libimobiledevice/ideviceinstaller
 
 以下のURLから最新版をダウンロードし、インストールします。
 
-https://github.com/appium/appium/blob/master/docs/en/advanced-concepts/ios-webkit-debug-proxy.md
+https://github.com/jchuong/ios-webkit-debug-proxy
+
+こちらも以下のコマンドでインストール可能です。
+
+```
+brew install ios-webkit-debug-proxy
+```
+
+#### Web Inspectorの有効化
+ios-webkit-debug-proxyで実機上のWebViewにアクセスするため、Web Inspectorを有効にします。
+
+「設定」＞「Safari」＞「詳細」＞「Webインスペクタ」スイッチをONにします。
 
 
-### Node.js, Ionic
+## demoappのipaファイル作成
+
+デモテスト用のsimple-loginアプリをiOS用にビルドし、ipaファイルを作成します。
+
+### Node.js, Ionicのインストール(対象者のみ)
 
 #### Node.jsのインストール
+
+以下のURLから最新版をダウンロードし、インストールします。
 
 https://nodejs.org/en/
 
 #### Ionicのインストール
 
-http://ionicframework.com/getting-started/
+以下のコマンドでインストールします。
+
+```
+npm install -g cordova ionic
+```
 
 #### Ionicの動作確認
 
@@ -75,9 +100,6 @@ ionic serve
 ```
 ブラウザが起動し、simple-loginのアプリが使えるようになったらインストール成功です。
 
-## demoappのipaファイル作成
-
-デモテスト用のsimple-loginアプリをiOS用にビルドし、ipaファイルを作成します。
 
 ### iOSビルド
 
@@ -90,7 +112,7 @@ ionic build ios
 ### ipaファイル作成
 
 ビルドしてできたプロジェクトファイルを開き、コード署名を付与します。
-続けてxcarchiveファイルを作成します。
+続けて以下のコマンドでxcarchiveを作成します。
 
 ```
 cd sit-wt/demoapp/simple-login/platforms/ios
@@ -102,23 +124,23 @@ xcodebuild -target "simple-login" -scheme "simple-login" -configuration Debug cl
 ```
 /usr/bin/xcrun -sdk iphoneos PackageApplication "/absolute/path/to/demoapp/simple-login/platforms/ios/simple-login.xcarchive/Products/Applications/simple-login.app" -o "/absolute/path/to/simple-login.ipa"
 ```
-最後の"/absolute/path/to/simple-login.ipa"部分のパス指定は任意です。
+ipaファイル出力先である"/absolute/path/to/simple-login.ipa"部分のパス指定は任意です。
 
-## テスト対象端末およびアプリの設定
+## 固有の設定が必要なパラメータの設定
 
 /sit-wt/src/main/resources/sit-wt-runtime-conf.xmlを開き、以下を設定します。
 
-* UUID
+* UDID
 * app
 * Device Pixcel Ratio
 
-UUIDはテスト対象端末の端末固有識別子、appは作成したipaファイルの絶対パスを指定します。
+UDIDはテスト対象端末の端末固有識別子、appは作成したipaファイルの絶対パスを指定します。
 ```
-      <entry key="udid" value="<UUID>" />
+      <entry key="udid" value="<UDID>" />
       <entry key="app" value="/absolute/path/to/simple-login.ipa" />
 ```
 
-Device Pixel Ratioは論理ピクセルを物理ピクセルに変換するための比率です。エビデンス(html)に出力する赤枠の大きさ、座標の算出に使用します。IOSHybridElementPositionSupportクラスのコンストラクタ引数として設定します。
+Device Pixel Ratioは論理ピクセルを物理ピクセルに変換するための比率です。エビデンスのhtmlに出力する赤枠の縦横の長さ、座標の算出に使用します。IOSHybridElementPositionSupportクラスのコンストラクタ引数として設定します。
 ```
     <bean id="elementPositionSupport" class="org.sitoolkit.tester.domain.appium.IOSHybridElementPositionSupport">
       <constructor-arg type="double"><value>3.0</value></constructor-arg>
@@ -136,21 +158,21 @@ Device Pixel Ratioは論理ピクセルを物理ピクセルに変換するた�
 
 ## 実機の設定
 
-### Web Inspectorの有効化
-「設定」＞「Safari」＞「詳細」＞「Webインスペクタ」スイッチをONにします。
-
-
 ### UI Automation有効化
+Appiumで自動テストを実行するための設定です。
+
 「設定」＞「デベロッパ」＞「Enable UI Automation」スイッチをONにします。
 
 
 ### プロファイル有効化
-「設定」＞「プロファイル」＞<YOUR_ACCOUNT>＞"<YOUR_ACCOUNT>を信頼"＞信頼
+実機上でアプリを使用可能にするための設定です。
+
+「設定」＞「プロファイル」＞アカウント名＞"アカウント名を信頼"＞信頼をタップします。
 
 
 ## Demo:テストの実行
 
-#### プロジェクトの作成
+### プロジェクトの作成
 
 ターミナルで以下のコマンドを実行し、プロジェクトの作成、および資源の展開を行います。(この手順はクイックスタートと同じです。)
 ```sh
@@ -159,29 +181,28 @@ cd sit-wt
 mvn -P setup
 ```
 
-#### Appium Desktop Appの起動
+### Appium Desktop Appの起動
 
 Appium Desktop Appを起動し、ウィンドウ上部中央のAppleアイコンの下にあるラジオボタンを選択して「Launch」ボタンをクリックします。
 
 
-#### ios-webkit-debug-proxyの起動
+### ios-webkit-debug-proxyの起動
 
-ios-webkit-debug-proxyを起動します。
+以下のコマンドでios-webkit-debug-proxyを起動します。
 
 ```
 ios_webkit_debug_proxy -c <UDID>:27753 -d
 ```
 
 
-#### iOS端末の準備
+### iOS端末の準備
 
-テスト対象端末をPCに接続し、ロックを解除してホーム画面を開いた状態にします。
+テスト対象端末をPCに接続してロックを解除し、ホーム画面を開いた状態にします。
 
-#### テストの実行
+### テストの実行
 
 ターミナルで以下のコマンドを実行します。
 
-**ネイティブアプリの場合**
 ```
 mvn -P ci,ios-hybrid-demo
 ```
