@@ -130,12 +130,14 @@ ipaファイル出力先である"/absolute/path/to/simple-login.ipa"部分の�
 
 /sit-wt/src/main/resources/sit-wt-runtime-conf.xmlを開き、iosHybridDemoプロファイルの下記項目を設定します。
 
+* Device Name
 * UDID
 * app
 * Device Pixcel Ratio
 
 UDIDはテスト対象端末の端末固有識別子、appは作成したipaファイルの絶対パスを指定します。
 ```
+      <entry key="deviceName" value="<DeviceName>" />
       <entry key="udid" value="<UDID>" />
       <entry key="app" value="/absolute/path/to/simple-login.ipa" />
 ```
