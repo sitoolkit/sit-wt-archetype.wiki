@@ -128,7 +128,7 @@ ipaファイル出力先である"/absolute/path/to/simple-login.ipa"部分の�
 
 ## 固有の設定が必要なパラメータの設定
 
-/sit-wt/src/main/resources/sit-wt-runtime-conf.xmlを開き、以下を設定します。
+/sit-wt/src/main/resources/sit-wt-runtime-conf.xmlを開き、iosHybridDemoプロファイルの下記項目を設定します。
 
 * UDID
 * app
