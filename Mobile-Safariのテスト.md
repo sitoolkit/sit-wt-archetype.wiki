@@ -54,7 +54,7 @@ ios-webkit-debug-proxyで実機上のWebViewにアクセスするため、Web In
 ## SafariLauncherのビルド
 
 実機でのMobile Safariの起動にはSafariLauncherと呼ばれるiOSアプリを使用します。
-以下のコマンドでSafariLuncherのビルドおよび実機への転送を行います。
+以下のコマンドでSafariLauncherのビルドおよび実機への転送を行います。
 
 ```
 git clone https://github.com/appium/appium.git
@@ -63,7 +63,7 @@ cd appium
 ios-deploy --debug --bundle ./node_modules/safari-launcher/build/Release-iphoneos/SafariLauncher.app
 ```
 
-転送が成功すると実機上でSafariLaucherアプリが起動されます。画面中央にあるLauch Safariリンクをタップすると、Mobile Safari上でアップルのサイトが開きます。
+転送が成功すると実機上でSafariLauncherアプリが起動されます。画面中央にあるLaunch Safariリンクをタップすると、Mobile Safari上でアップルのサイトが開きます。
 アプリの動作が確認できたらターミナル上でq ＞ Enterを入力し、アプリを終了します。
 
 
