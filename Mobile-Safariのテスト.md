@@ -1,4 +1,10 @@
 ここではSIT-WTを使ってiOS端末実機でMobile Safari上の自動テストを実行する手順を説明します。
+全体の大まかな流れは下記の通りです。
+
+* 動作環境
+* SafariLauncherのビルド
+* 固有の設定が必要なパラメータの設定
+* Demo:テストの実行
 
 ## 動作環境
 SIToolkitの動作環境に加え、以下のソフトウェアをインストールします。
@@ -45,12 +51,17 @@ Running iOS Checks
 ...
 ```
 
-### Web Inspectorの有効化
+### 実機の設定
+
+#### UI Automation有効化
+Appiumで自動テストを実行するための設定です。
+
+「設定」＞「デベロッパ」＞「Enable UI Automation」スイッチをONにします。
+
+#### Web Inspectorの有効化
 ios-webkit-debug-proxyで実機上のWebViewにアクセスするため、Web Inspectorを有効にします。
 
 「設定」＞「Safari」＞「詳細」＞「Webインスペクタ」スイッチをONにします。
-
-
 ## SafariLauncherのビルド
 
 実機でのMobile Safariの起動にはSafariLauncherと呼ばれるiOSアプリを使用します。
@@ -75,43 +86,19 @@ ios-deploy --debug --bundle ./node_modules/safari-launcher/build/Release-iphoneo
 * UDID
 * Device Pixcel Ratio
 
+
 ## Demo:テストの実行
 
-### プロジェクトの作成
+以下のコマンドでテストプロジェクトの作成・テスト実行を行います。
+テスト対象端末はPCに接続してロックを解除し、ホーム画面を開いた状態にします。
 
-ターミナルで以下のコマンドを実行し、プロジェクトの作成、および資源の展開を行います。(この手順はクイックスタートと同じです。)
-```sh
+```
 mvn -DarchetypeGroupId=org.sitoolkit.wt -DarchetypeArtifactId=sit-wt-archetype -DarchetypeVersion=LATEST -DgroupId=a.b.c -DartifactId=sit-wt -Darchetype.interactive=false -B archetype:generate
 cd sit-wt
 mvn -P setup
-```
-
-
-### Appiumの起動
-以下のコマンドでAppiumを起動します。
-
-```
-appium -U <UDID> --safari --browser-name "Safari"
-```
-
-
-### ios-webkit-debug-proxyの起動
-
-以下のコマンドでios-webkit-debug-proxyを起動します。
-
-```
-ios_webkit_debug_proxy -c <UDID>:27753 -d
-```
-
-
-### iOS端末の準備
-
-テスト対象端末をPCに接続してロックを解除し、ホーム画面を開いた状態にします。
-
-### テストの実行
-
-ターミナルで以下のコマンドを実行します。
-
-```
+osascript -e 'tell application "Terminal" to do script "appium -U <UDID> --safari --browser-name \"Safari\""'
+osascript -e 'tell application "Terminal" to do script "ios_webkit_debug_proxy -c <UDID>:27753 -d"'
 mvn -P ci,mobile-safari-demo
 ```
+
+ログの確認をし易くするため、appiumとios_webkit_debug_proxyはそれぞれ新規ターミナル上で実行します。osascriptコマンドでAppleScriptを使用し、ターミナル起動とコマンド実行をします。「\<UDID\>」は、テスト対象端末のUDIDに置き換えて実行します。
