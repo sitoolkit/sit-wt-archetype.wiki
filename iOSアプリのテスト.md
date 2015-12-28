@@ -66,11 +66,6 @@ https://github.com/jchuong/ios-webkit-debug-proxy
 brew install ios-webkit-debug-proxy
 ```
 
-#### Web Inspectorの有効化
-ios-webkit-debug-proxyで実機上のWebViewにアクセスするため、Web Inspectorを有効にします。
-
-「設定」＞「Safari」＞「詳細」＞「Webインスペクタ」スイッチをONにします。
-
 
 ## demoappのipaファイル作成
 
@@ -165,6 +160,10 @@ Appiumで自動テストを実行するための設定です。
 
 「設定」＞「デベロッパ」＞「Enable UI Automation」スイッチをONにします。
 
+### Web Inspectorの有効化
+ios-webkit-debug-proxyで実機上のWebViewにアクセスするため、Web Inspectorを有効にします。
+
+「設定」＞「Safari」＞「詳細」＞「Webインスペクタ」スイッチをONにします。
 
 ### プロファイル有効化
 実機上でアプリを使用可能にするための設定です。
